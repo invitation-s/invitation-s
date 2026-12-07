@@ -175,6 +175,63 @@
         opacity: 0;
       }
     }
+    .scratch-wrapper {
+      text-align: center;
+      margin: 2rem auto;
+    }
+
+    .scratch-label {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .scratch-card {
+      position: relative;
+      width: 280px;
+      height: 120px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border: 2px solid #d4af37;
+      background: #fffdf7;
+      user-select: none;
+    }
+
+    .scratch-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .reveal-date {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #8b1e3f;
+    }
+
+    .reveal-sub {
+      font-size: 1.0rem;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: none; /* Prevents page scrolling while scratching on mobile */
+      transition: opacity 0.6s ease;
+    }
 
     /* Music equalizer bars animation */
     @keyframes eqBar {
@@ -385,10 +442,22 @@
         <p class="relative z-10 mx-auto mt-5 max-w-md font-serif text-lg italic text-burgundy/85 sm:text-xl">
           We seek your blessings and presence as we unite to begin our journey together
         </p>
-
+        <div class="scratch-wrapper">
+          <p class="scratch-label">Scratch to Reveal the Wedding Date</p>
+          <div class="scratch-card" id="scratchCard">
+            <!-- Hidden Date Underneath -->
+            <div class="scratch-content">
+              <span class="reveal-sub font-serif bold">Save the Date ✨</span>
+              <span class="reveal-date font-script">11 February 2027</span>
+              <span class="reveal-sub font-serif bold">#ViSaforNavyatha</span>
+            </div>
+            <!-- Scratchable Gold Foil Layer -->
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+        </div>
         <div class="relative z-10 mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-full border border-gold/40 bg-champagne/60 px-6 py-2.5 text-sm font-medium text-burgundy">
-          <span id="hero-date" class="tracking-wider uppercase">Thursday, 11 February 2027</span>
-          <span class="hidden text-gold sm:inline">•</span>
+          <span id="hero-date" class="tracking-wider uppercase"> </span> <!--Thursday, 11 February 2027-->
+          
           <span id="hero-city" class="tracking-wider uppercase">Kurugodu, Ballari, Karnataka</span>
         </div>
 
@@ -1062,7 +1131,7 @@
       document.getElementById("hero-invocation").textContent = WEDDING_CONFIG.invocation;
       document.getElementById("hero-groom").textContent = WEDDING_CONFIG.groomName;
       document.getElementById("hero-bride").textContent = WEDDING_CONFIG.brideName;
-      document.getElementById("hero-date").textContent = WEDDING_CONFIG.displayDate;
+      document.getElementById("hero-date").textContent = "";
       document.getElementById("hero-city").textContent = WEDDING_CONFIG.city;
 
       // Family Section
@@ -1547,8 +1616,77 @@
         setTimeout(() => petal.remove(), 8000);
       }, 350); // Lower = more flowers, higher = fewer flowers
     }
+    (function initScratchCard() {
+  const canvas = document.getElementById('scratchCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
 
-startFlowerShower();
+  // Match internal canvas resolution to display size
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+
+  // Draw metallic gold foil
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  grad.addColorStop(0, '#f3d27a');
+  grad.addColorStop(0.5, '#d4af37');
+  grad.addColorStop(1, '#b8860b');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Add "Scratch Here" text on top of the foil
+  ctx.fillStyle = '#6B1D2F';
+  ctx.font = '600 16px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Scratch Here', canvas.width / 2, canvas.height / 2);
+
+  let isDrawing = false;
+  let isRevealed = false;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+
+  function scratch(e) {
+      if (!isDrawing || isRevealed) return;
+      const { x, y } = getPos(e);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2); // 22 = brush size
+      ctx.fill();
+    }
+
+    function checkReveal() {
+      if (isRevealed) return;
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) cleared++;
+      }
+      // Auto-clear completely once 45% is scratched
+      if (cleared / (pixels.length / 4) > 0.45) {
+        isRevealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(() => canvas.remove(), 600);
+        startFlowerShower();
+      }
+    }
+
+    // Mouse events
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+    window.addEventListener('mouseup', () => { if (isDrawing) { isDrawing = false; checkReveal(); } });
+    canvas.addEventListener('mousemove', scratch);
+
+    // Touch events (mobile)
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: true });
+    window.addEventListener('touchend', () => { if (isDrawing) { isDrawing = false; checkReveal(); } });
+    canvas.addEventListener('touchmove', scratch, { passive: true });
+  })();
+
+
   </script>
 </body>
 </html>
