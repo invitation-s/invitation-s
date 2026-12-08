@@ -233,6 +233,52 @@
       transition: opacity 0.6s ease;
     }
 
+    .butterfly-wrap {
+      position: fixed;
+      left: -60px;
+      z-index: 9998;
+      pointer-events: none; /* Lets guests tap buttons and scroll freely */
+      user-select: none;
+      animation: fly-across linear forwards;
+    }
+
+    .butterfly-wings {
+      display: block;
+      transform-origin: center;
+      animation: wing-flap 0.28s ease-in-out infinite alternate;
+    }
+
+    @keyframes wing-flap {
+      0%   { transform: scaleX(1) rotate(12deg); }
+      100% { transform: scaleX(0.25) rotate(18deg); }
+    }
+
+    @keyframes fly-across {
+      0% {
+        transform: translate(0, 0) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      25% {
+        transform: translate(28vw, -45px) scale(1);
+      }
+      50% {
+        transform: translate(55vw, 30px) scale(0.95);
+      }
+      75% {
+        transform: translate(82vw, -35px) scale(1.05);
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(115vw, -15px) scale(0.9);
+        opacity: 0;
+      }
+    }
+
     /* Music equalizer bars animation */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
@@ -342,7 +388,7 @@
         >
           <!-- Inner decorative ring -->
           <span class="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-burgundy-dark/40"></span>
-          <span id="seal-monogram" class="font-serif text-xl font-bold tracking-wider text-burgundy-dark">A &amp; M</span>
+          <span id="seal-monogram" class="font-serif text-xl font-bold tracking-wider text-burgundy-dark"></span>
           <span class="mt-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-burgundy-dark/90">Tap to Open</span>
         </button>
       </div>
@@ -528,10 +574,10 @@
           <!-- Groom's Family -->
           <div class="rounded-2xl border border-gold/25 bg-ivory/80 p-6">
             <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-dark">Groom's Parents</p>
-            <h3 id="groom-parents" class="mt-2 font-serif text-2xl font-semibold text-burgundy">
+            <h3 id="groom-parents" class="mt-2 font-serif text-2xl font-semibold text-burgundy whitespace-pre-line">
               Mrs. Sunita &amp; Mr. Rajesh Sharma
             </h3>
-            <p id="groom-family-note" class="mt-1.5 text-sm text-burgundy/75">
+            <p id="groom-family-note" class="mt-1.5 text-sm text-burgundy/75 whitespace-pre-line">
               Son of the Sharma Family, Jaipur
             </p>
           </div>
@@ -544,7 +590,7 @@
           <!-- Bride's Family -->
           <div class="rounded-2xl border border-gold/25 bg-ivory/80 p-6">
             <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-dark">Bride's Parents</p>
-            <h3 id="bride-parents" class="mt-2 font-serif text-2xl font-semibold text-burgundy">
+            <h3 id="bride-parents" class="mt-2 font-serif text-2xl font-semibold text-burgundy whitespace-pre-line">
               Mrs. Kavita &amp; Mr. Vikram Mehta
             </h3>
             <p id="bride-family-note" class="mt-1.5 text-sm text-burgundy/75">
@@ -595,7 +641,7 @@
       </div>
 
       <!-- Gallery Grid (Populated automatically from WEDDING_CONFIG.gallery) -->
-      <div id="gallery-grid" class="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5"></div>
+      <div id="gallery-grid" class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-5"></div>
     </section>
 
     <!-- =======================================================================
@@ -868,10 +914,10 @@
 
       // 2. Family / Blessings Section
       grandparents: "Smt. Savitri Devi & Late Shri Harishankar Sharma",
-      groomParents: "Mrs. Manjula C K & Mr. Yerriswamy C K",
+      groomParents: "Mrs. Manjula & \nMr. Yerriswamy C K",
       groomFamilyNote: "(Rtd. Highschool Headmaster) \n Chamali Family, Kurugodu",
-      brideParents: "Mrs. Padmavati & Mr. Jitendra T",
-      brideFamilyNote: "Tengi Family, Kurugodu",
+      brideParents: "Mrs. Padmavati & \nMr. Jitendra Kumar T",
+      brideFamilyNote: "Thangi Family, Kurugodu",
 
       // 3. Music Settings
       // Leave `useCustomAudioFile: false` to use the built-in soft Web Audio API melody.
@@ -909,22 +955,22 @@
           date: "Thursday, 11 February 2027",
           time: "06:00 AM",
           badgeColor: "bg-rose-100 text-burgundy border-rose-300",
-          venue: "ಚಮಲಿ ನಿಲಯ ನಿವಾಸ (Chamali Nilaya)",
+          venue: "ಚಾಮಲಿ ನಿಲಯ ನಿವಾಸ (Chamali Nilaya)",
           address: "Kurugodu, Ballari, Karnataka",
-          mapUrl: "https://maps.app.goo.gl/ES48SZ3mQsE4Lr47A",
+          mapUrl: "https://maps.app.goo.gl/HD3e6jPvUGZycXxy7",
           description: "Join the procession followed by the sacred Gugghala at dawn."
         },
         {
           id: "reception",
           name: "ಮಾಂಗಲ್ಯ ಧಾರಣೆ",
-          name_1:"Mangalya Dharne",
+          name_1:"Mangalya Dharana",
           date: "Thursday, 11 February 2027",
           time: "09:10 AM Onwards",
           dressCode: "Royal Ethnic / Formal",
           badgeColor: "bg-champagne text-burgundy border-gold/60",
-          venue: "ಚಮಲಿ ನಿಲಯ ನಿವಾಸ (Chamali Nilaya)",
+          venue: "ಚಾಮಲಿ ನಿಲಯ ನಿವಾಸ (Chamali Nilaya)",
           address: "Kurugodu, Ballari, Karnataka",
-          mapUrl: "https://maps.app.goo.gl/ES48SZ3mQsE4Lr47A",
+          mapUrl: "https://maps.app.goo.gl/HD3e6jPvUGZycXxy7",
           description: "The moment for which both the families are waiting."
         },
 
@@ -946,10 +992,6 @@
       // 6. Photo Gallery (Replace `src` with your own image paths like "photos/photo1.jpg" or URLs)
       gallery: [
         {
-          src: "proposal.jpeg",
-          caption: "Where she said yes — Kurugodu, 2026"
-        },
-        {
           src: "pre_1.jpeg",
           caption: "Golden hour walks by the lake"
         },
@@ -960,10 +1002,6 @@
         {
           src: "pre_2.jpeg",
           caption: "Laughter, love, and a lifetime to go"
-        },
-        {
-          src: "pre_3.jpeg",
-          caption: "Two hearts, one royal journey"
         },
         {
           src: "pre_4.jpeg",
@@ -1216,7 +1254,7 @@
             <button
               type="button"
               data-gallery-index="${idx}"
-              class="gallery-item reveal group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-gold/40 bg-champagne text-left shadow-md focus:outline-none focus:ring-2 focus:ring-gold"
+              class="gallery-item reveal group relative aspect-[5/5] w-full overflow-hidden rounded-2xl border border-gold/40 bg-champagne text-left shadow-md focus:outline-none focus:ring-2 focus:ring-gold"
               aria-label="Enlarge photo: ${photo.caption}"
             >
               <img
@@ -1590,7 +1628,7 @@
 
         // 2. Start gentle ambient music (allowed because user just tapped!)
         musicPlayer.start();
-
+        startButterflies();
         // 3. Smoothly fade out overlay & unlock scrolling
         setTimeout(() => {
           overlay.classList.add("fade-out");
@@ -1685,6 +1723,39 @@
     window.addEventListener('touchend', () => { if (isDrawing) { isDrawing = false; checkReveal(); } });
     canvas.addEventListener('touchmove', scratch, { passive: true });
   })();
+
+  function startButterflies() {
+    const colors = ['#FF1493', '#FF8C00', '#FFD700', '#00C49A', '#00BFFF', '#9B5DE5'];
+    // Hot Pink, Marigold Orange, Bright Gold, Emerald Mint, Sky Blue, Vivid Purple
+
+    function spawnButterfly() {
+      const wrap = document.createElement('div');
+      wrap.className = 'butterfly-wrap';
+
+      const size = 24 + Math.random() * 16; // 24px to 40px
+      const duration = 9 + Math.random() * 6; // 9s to 15s across screen
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      wrap.style.top = (15 + Math.random() * 65) + 'vh';
+      wrap.style.animationDuration = duration + 's';
+
+      wrap.innerHTML = `
+        <svg class="butterfly-wings" width="${size}" height="${size}" viewBox="0 0 100 100" fill="${color}">
+          <path d="M50 52 C20 10, 0 28, 16 54 C4 68, 22 90, 50 62 Z" opacity="0.9"/>
+          <path d="M50 52 C80 10, 100 28, 84 54 C96 68, 78 90, 50 62 Z" opacity="0.9"/>
+          <ellipse cx="50" cy="56" rx="2.5" ry="14" fill="#5c4033"/>
+        </svg>
+      `;
+
+      document.body.appendChild(wrap);
+      setTimeout(() => wrap.remove(), duration * 1000);
+    }
+
+    // Spawn 2 right away, then 1 every 3.5 seconds
+    spawnButterfly();
+    setTimeout(spawnButterfly, 1200);
+    setInterval(spawnButterfly, 1500);
+  }
 
 
   </script>
